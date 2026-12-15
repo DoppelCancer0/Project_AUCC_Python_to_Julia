@@ -67,8 +67,8 @@ X, y = datasets.load_iris(return_X_y=True)
 X_scaled = StandardScaler().fit_transform(X)
 
 dbscan_model = DBSCAN(
-    eps=0.5,
-    min_samples=5,
+    eps=0.3,
+    min_samples=1,
     metric='euclidean'
 )
 
@@ -86,6 +86,7 @@ n_clusters = len(set(labels_clustered))
 print("Printing Results")
 
 print("Number of Clusters: ", n_clusters)
+print("Number of Nodes: ", np.sum(labels != -1))
 print("Number of Noise Points: ", np.sum(labels == -1))
 
 if 1 < n_clusters < len(labels_clustered):
