@@ -6,47 +6,17 @@ print("Package Installation")
 
 import importlib.metadata, subprocess, sys
 
-required  = {'scikit-learn','numpy', 'scipy'}
-installed = installed = {
+required  = {'scikit-learn','numpy', 'scipy', 'aucc'}
+installed = {
     pkg.metadata["Name"].lower().replace("_", "-")
     for pkg in importlib.metadata.distributions()
     if pkg.metadata.get("Name")
 }
-missing   = required - installed
+missing = required - installed
 
 if missing:
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--upgrade', 'pip'])
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', *missing])
-
-print("AUCC Import from GitHub")
-
-import importlib.util, urllib.request
-
-def import_from_github_aucc(raw_url, module_name="github_module"):
-
-    with urllib.request.urlopen(raw_url) as response:
-        code = response.read().decode("utf-8")
-
-    spec = importlib.util.spec_from_loader(
-        module_name,
-        loader=None
-    )
-
-    module = importlib.util.module_from_spec(spec)
-
-    exec(code, module.__dict__)
-
-    return module
-
-url = (
-    "https://raw.githubusercontent.com/"
-    "DoppelCancer0/Project_AUCC_Python_to_Julia/"
-    "main/src/python/aucc/aucc.py"
-)
-
-remote_script = import_from_github_aucc(url, module_name="github_module")
-
-aucc = remote_script.aucc
 
 print("Package Import Phase")
 
@@ -55,6 +25,8 @@ from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import StandardScaler
 
 import numpy as np
+
+from aucc import aucc
 
 # As usage example, we use the same code employed for Silhouette in scikit-learn
 # available at: https://scikit-learn.org/stable/modules/clustering.html#silhouette-coefficient
@@ -67,8 +39,8 @@ X, y = datasets.load_iris(return_X_y=True)
 X_scaled = StandardScaler().fit_transform(X)
 
 dbscan_model = DBSCAN(
-    eps=0.3,
-    min_samples=1,
+    eps=0.5,
+    min_samples=5,
     metric='euclidean'
 )
 
