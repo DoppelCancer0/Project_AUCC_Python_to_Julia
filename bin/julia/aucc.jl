@@ -1,6 +1,10 @@
 
 #   This file is for the AUCC function only;
 
+module aucc
+
+export aucc
+
 using Pkg
 
 Pkg.add([
@@ -23,7 +27,7 @@ using CSV
     #   Function AUCC
 
 
-function aucc(
+function aucc_function(
     X::AbstractMatrix,
     labels::AbstractVector;
     metric = Euclidean()
@@ -79,4 +83,5 @@ function aucc(
     ) / (W * B)
 
     return score
+end
 end
